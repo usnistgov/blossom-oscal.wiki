@@ -1,6 +1,6 @@
+ ## Provisional Communication Design for  GitHub  $\xleftrightarrow{\text{communication}}$  AWS  
 
-
-### 1. Create structure [Known]
+#### 1. Create structure [Known]
 
 ```mermaid 
 graph TB
@@ -12,11 +12,11 @@ OSCAL-->Com
 OSCAL-->Opt
 ```
 
-### 2. !!!!!! The GitHub action (auto or manual) informs AWS by sending file to (prelim.) S3 [Mechanism TBD] and AWS internals react.
+#### 2. !!!!!! The GitHub action (auto or manual) informs AWS by sending file to (prelim.) S3 [Mechanism TBD] and AWS internals react.
 
-### 3. The AWS communicates ```git push``` into ```.oscal/.com``` 
+#### 3. The AWS communicates ```git push``` into ```.oscal/.com``` 
 
-### 4. The Github local script [most likely Python] reads the file in .com
+#### 4. The Github local script [most likely Python] reads the file in .com
 
 ```mermaid 
 graph TB
@@ -36,7 +36,7 @@ graph TB
 
 ```
 
-### 5. The overall sequence of events should look as follows:
+#### 5. The overall sequence of events should look as follows:
 
 ```mermaid
 
