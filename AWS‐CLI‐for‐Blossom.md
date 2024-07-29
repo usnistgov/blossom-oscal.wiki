@@ -170,14 +170,14 @@
 
 #### [describe-parameters](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/describe-parameters.html)
 
-> Lists the parameters in your Amazon Web Services account
+> Lists all parameters
 
 `aws ssm describe-parameters`
 
 
 #### [get-parameter](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameter.html)
 
-> Retrieve parameter value
+> Retrieve a parameter value
 
 `aws ssm get-parameter --name <parameter-name>`
 
