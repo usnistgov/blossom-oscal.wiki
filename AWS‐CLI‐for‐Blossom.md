@@ -10,62 +10,128 @@
 
 #### Options: Required
 
-* --user-pool-id (string)
+--user-pool-id (string)
 
-The user pool ID for the user pool where the user will be created.
-* --username (string)
+> The user pool ID for the user pool where the user will be created.
 
-The value that you want to set as the  username  sign-in  attribute.
+--username (string)
+
+> The value that you want to set as the  username  sign-in  attribute.
 
 #### Options: Additional
-* --output (string)
+--output (string)
 
-The formatting style for command output.
-* --user-attributes (list)
+> The formatting style for command output.
 
-An array of name-value pairs that contain user attributes and attribute  values  to be set for the user to be created.
+--user-attributes (list)
 
-
+> An array of name-value pairs that contain user attributes and attribute  values  to be set for the user to be created.
 
 ### Read
 #### list-users
 
-Lists users and their basic details in a user pool.
+> Lists users and their basic details in a user pool.
 
 `aws cognito-idp list-users --user-pool-id <user-pool-id>`
 
 #### admin-get-user
 
-Gets the specified user by user name in a user pool as an administrator. Works on any user.
+> Gets the specified user by user name in a user pool as an administrator. Works on any user.
 
 `aws cognito-idp admin-get-user --user-pool-id <user-pool-id> --username <username>`
 
 #### get-user
 
-Gets the user attributes and metadata for a user. (WITHOUT using IAM policies)
+> Gets the user attributes and metadata for a user. (WITHOUT using IAM policies)
 
 `aws cognito-idp get-user --access-token <token>`
 
-* --access-token (string)
+--access-token (string)
 
-A non-expired access token for the user whose information you want to query.
+> A non-expired access token for the user whose information you want to query.
 
 ### Update
-add-custom-attributes
+#### admin-enable-user
 
-admin-enable-user
+> Enables the specified user as an administrator. Works on any user.
 
-admin-disable-user
+`aws cognito-idp admin-enable-user --user-pool-id <user-pool-id> --username <username>`
 
-set-user-settings
+#### admin-disable-user
 
-update-user-attributes
+> Deactivates a user and revokes all access tokens for the user. A deactivated user can't sign in, but still appears in the responses to  GetUser and ListUsers API requests.
+
+`aws cognito-idp admin-disable-user --user-pool-id <user-pool-id> --username <username>`
+
+#### add-custom-attributes
+> Adds additional user attributes to the user pool schema.
+
+`aws cognito-idp add-custom-attributes --user-pool-id <user-pool-id> --custom-attributes <attributes>`
+
+--custom-attributes (list)
+
+> An array of custom attributes, such as Mutable and Name.
+
+#### admin-update-user-attributes
+
+> Updates  the  specified  user's  attributes,  including  developer  attributes, as an administrator. Works on any user. To delete  an  attribute  from  your  user, submit the attribute in your API request with a blank value.
+
+> For custom attributes, you must prepend the custom: prefix to  the  attribute name.
+
+> In  addition  to updating user attributes, this API can also be used to mark phone and email as verified.
+
+`aws cognito-idp admin-update-user-attributes --user-pool-id <user-pool-id> --username <username> --user-attributes <attributes>`
+
+--user-attributes (list)
+
+> An array of name-value pairs representing user attributes.
+
+> For  custom  attributes,  you must prepend the custom: prefix to the attribute name.
 
 ### Delete
-admin-delete-user
+#### admin-delete-user
 
-admin-delete-user-attributes
+> Deletes a user as an administrator. Works on any user.
 
-delete-user
+`aws cognito-idp admin-delete-user --user-pool-id <user-pool-id> --username <username>`
 
-delete-user-attributes
+#### admin-delete-user-attributes
+
+> Deletes  the  user attributes in a user pool as an administrator. Works on any user.
+
+`aws cognito-idp admin-delete-user-attributes --user-pool-id <user-pool-id> --username <username> --user-attribute-names <attributes>`
+
+--user-attribute-names (list)
+
+>  An  array  of strings representing the user attribute names you want to delete.
+
+> For custom attributes, you must prepend the custom:  prefix  to  the attribute name.
+
+> (string)
+
+> Syntax:
+
+> "string" "string" ...
+
+
+#### delete-user
+
+> Allows a user to delete their own user profile. (WITHOUT using IAM policies)
+
+`aws cognito-idp delete-user --access-token <token>`
+
+ --access-token (string)
+
+> A valid access token that Amazon Cognito issued to  the  user  whose user profile you want to delete.
+
+#### delete-user-attributes
+
+> Deletes the attributes for a user. (WITHOUT using IAM policies)
+
+`aws cognito-idp delete-user-attributes --access-token <token> --user-attribute-names <attributes>`
+
+ --user-attribute-names (list)
+> An array of strings representing the user attribute names  you  want to delete.
+
+ --access-token (string)
+> A valid access token that Amazon Cognito issued to  the  user  whose attributes you want to delete.
