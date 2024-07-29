@@ -106,15 +106,9 @@
 
 --user-attribute-names (list)
 
->  An  array  of strings representing the user attribute names you want to delete.
+>  An  array  of strings representing the user attribute names you want to delete. For custom attributes, you must prepend the custom:  prefix  to  the attribute name.
 
-> For custom attributes, you must prepend the custom:  prefix  to  the attribute name.
-
-> (string)
-
-> Syntax:
-
-> "string" "string" ...
+> Syntax: "string" "string" ...
 
 
 #### [delete-user](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/delete-user.html)
@@ -139,7 +133,107 @@
  --access-token (string)
 > A valid access token that Amazon Cognito issued to  the  user  whose attributes you want to delete.
 
+
 ***
 
-## Systems Manager Param Store
-[page](https://docs.aws.amazon.com/systems-manager/latest/userguide/param-create-cli.html)
+
+## Blockchain user
+
+### Create
+
+
+
+### Read
+
+
+
+### Update
+
+
+
+### Delete
+
+
+
+***
+
+## [Systems Manager Param Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/param-create-cli.html)
+
+### Create
+
+#### [put-parameter](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/put-parameter.html)
+
+`aws ssm put-parameter --name <parameter-name> --value <parameter-value> --type <String, StringList, SecureString>`
+
+
+### Read
+
+#### [describe-parameters](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/describe-parameters.html)
+
+> Lists the parameters in your Amazon Web Services account
+
+`aws ssm describe-parameters`
+
+
+#### [get-parameter](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameter.html)
+
+> Retrieve parameter value
+
+`aws ssm get-parameter --name <parameter-name>`
+
+--with-decryption
+> decrypts the value of the specified SecureString parameter.
+
+
+#### [get-parameters](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameters.html)
+
+`aws ssm get-parameters --names <parameter-name> <parameter-name> <parameter-name>`
+
+#### [get-parameter-history](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameter-history.html)
+
+> View history of all changes to parameter value
+
+`aws ssm get-parameter-history --name <parameter-name>`
+
+
+### Update
+
+[put-parameter with --overwrite](https://docs.aws.amazon.com/cli/latest/reference/ssm/put-parameter.html#:~:text=Example%201%3A%20To%20change%20a%20parameter%20value)
+
+`aws ssm put-parameter --name <parameter-name> --value <parameter-name> --type String --overwrite`
+
+
+### Delete
+
+[delete-parameter](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/delete-parameter.html)
+
+> Delete a parameter from the system. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
+
+`aws ssm delete-parameter --name <parameter-name>`
+
+[delete-parameters](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/delete-parameters.html)
+
+
+> Delete a list of parameters. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
+
+`aws ssm delete-parameters --names <parameter-name> <parameter-name> "<parameter-name>`
+
+***
+
+
+## Secret Storage
+
+### Create
+
+
+
+### Read
+
+
+
+### Update
+
+
+
+### Delete
+
