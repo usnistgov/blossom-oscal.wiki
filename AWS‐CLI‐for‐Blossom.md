@@ -198,21 +198,21 @@
 
 ### Update
 
-[put-parameter with --overwrite](https://docs.aws.amazon.com/cli/latest/reference/ssm/put-parameter.html#:~:text=Example%201%3A%20To%20change%20a%20parameter%20value)
+#### [put-parameter with --overwrite](https://docs.aws.amazon.com/cli/latest/reference/ssm/put-parameter.html#:~:text=Example%201%3A%20To%20change%20a%20parameter%20value)
 
 `aws ssm put-parameter --name <parameter-name> --value <parameter-name> --type String --overwrite`
 
 
 ### Delete
 
-[delete-parameter](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/delete-parameter.html)
+#### [delete-parameter](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/delete-parameter.html)
 
 > Delete a parameter from the system. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
 
 `aws ssm delete-parameter --name <parameter-name>`
 
-[delete-parameters](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/delete-parameters.html)
 
+#### [delete-parameters](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/delete-parameters.html)
 
 > Delete a list of parameters. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
 
