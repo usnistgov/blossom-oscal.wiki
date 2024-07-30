@@ -1,15 +1,21 @@
 # AWS-CLI
 
 ## [Cognito user](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/#cli-aws-cognito-idp)
-`aws cognito-idp /?`
+```
+aws cognito-idp /?
+```
 
-`aws cognito-idp help`
+```
+aws cognito-idp help
+```
 
 ### Create
 
 #### [admin-create-user](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/admin-create-user.html)
 
-`aws cognito-idp admin-create-user --user-pool-id <user-pool-id> --username <username> --output yaml`
+```
+aws cognito-idp admin-create-user --user-pool-id <user-pool-id> --username <username> --output yaml
+```
 
 ##### Options: Required
 
@@ -35,19 +41,25 @@
 
 > Lists users and their basic details in a user pool.
 
-`aws cognito-idp list-users --user-pool-id <user-pool-id>`
+```
+aws cognito-idp list-users --user-pool-id <user-pool-id>
+```
 
 #### [admin-get-user](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/admin-get-user.html)
 
 > Gets the specified user by user name in a user pool as an administrator. Works on any user.
 
-`aws cognito-idp admin-get-user --user-pool-id <user-pool-id> --username <username>`
+```
+aws cognito-idp admin-get-user --user-pool-id <user-pool-id> --username <username>
+```
 
 #### [get-user](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/get-user.html)
 
 > Gets the user attributes and metadata for a user. (WITHOUT using IAM policies)
 
-`aws cognito-idp get-user --access-token <token>`
+```
+aws cognito-idp get-user --access-token <token>
+```
 
 --access-token (string)
 
@@ -58,18 +70,24 @@
 
 > Enables the specified user as an administrator. Works on any user.
 
-`aws cognito-idp admin-enable-user --user-pool-id <user-pool-id> --username <username>`
+```
+aws cognito-idp admin-enable-user --user-pool-id <user-pool-id> --username <username>
+```
 
 #### [admin-disable-user](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/admin-disable-user.html)
 
 > Deactivates a user and revokes all access tokens for the user. A deactivated user can't sign in, but still appears in the responses to  GetUser and ListUsers API requests.
 
-`aws cognito-idp admin-disable-user --user-pool-id <user-pool-id> --username <username>`
+```
+aws cognito-idp admin-disable-user --user-pool-id <user-pool-id> --username <username>
+```
 
 #### [add-custom-attributes](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/add-custom-attributes.html)
 > Adds additional user attributes to the user pool schema.
 
-`aws cognito-idp add-custom-attributes --user-pool-id <user-pool-id> --custom-attributes <attributes>`
+```
+aws cognito-idp add-custom-attributes --user-pool-id <user-pool-id> --custom-attributes <attributes>
+```
 
 --custom-attributes (list)
 
@@ -83,7 +101,9 @@
 
 > In  addition  to updating user attributes, this API can also be used to mark phone and email as verified.
 
-`aws cognito-idp admin-update-user-attributes --user-pool-id <user-pool-id> --username <username> --user-attributes <attributes>`
+```
+aws cognito-idp admin-update-user-attributes --user-pool-id <user-pool-id> --username <username> --user-attributes <attributes>
+```
 
 --user-attributes (list)
 
@@ -96,13 +116,17 @@
 
 > Deletes a user as an administrator. Works on any user.
 
-`aws cognito-idp admin-delete-user --user-pool-id <user-pool-id> --username <username>`
+```
+aws cognito-idp admin-delete-user --user-pool-id <user-pool-id> --username <username>
+```
 
 #### [admin-delete-user-attributes](https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/admin-delete-user-attributes.html)
 
 > Deletes  the  user attributes in a user pool as an administrator. Works on any user.
 
-`aws cognito-idp admin-delete-user-attributes --user-pool-id <user-pool-id> --username <username> --user-attribute-names <attributes>`
+```
+aws cognito-idp admin-delete-user-attributes --user-pool-id <user-pool-id> --username <username> --user-attribute-names <attributes>
+```
 
 --user-attribute-names (list)
 
@@ -115,7 +139,9 @@
 
 > Allows a user to delete their own user profile. (WITHOUT using IAM policies)
 
-`aws cognito-idp delete-user --access-token <token>`
+```
+aws cognito-idp delete-user --access-token <token>
+```
 
  --access-token (string)
 
@@ -125,7 +151,9 @@
 
 > Deletes the attributes for a user. (WITHOUT using IAM policies)
 
-`aws cognito-idp delete-user-attributes --access-token <token> --user-attribute-names <attributes>`
+```
+aws cognito-idp delete-user-attributes --access-token <token> --user-attribute-names <attributes>
+```
 
  --user-attribute-names (list)
 > An array of strings representing the user attribute names  you  want to delete.
@@ -163,7 +191,9 @@
 
 #### [put-parameter](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/put-parameter.html)
 
-`aws ssm put-parameter --name <parameter-name> --value <parameter-value> --type <String, StringList, SecureString>`
+```
+aws ssm put-parameter --name <parameter-name> --value <parameter-value> --type <String, StringList, SecureString>
+```
 
 
 ### Read
@@ -172,14 +202,18 @@
 
 > Lists all parameters
 
-`aws ssm describe-parameters`
+```
+aws ssm describe-parameters
+```
 
 
 #### [get-parameter](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameter.html)
 
 > Retrieve a parameter value
 
-`aws ssm get-parameter --name <parameter-name>`
+```
+aws ssm get-parameter --name <parameter-name>
+```
 
 --with-decryption
 > decrypts the value of the specified SecureString parameter.
@@ -187,20 +221,26 @@
 
 #### [get-parameters](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameters.html)
 
-`aws ssm get-parameters --names <parameter-name> <parameter-name> <parameter-name>`
+```
+aws ssm get-parameters --names <parameter-name> <parameter-name> <parameter-name>
+```
 
 #### [get-parameter-history](https://docs.aws.amazon.com/cli/latest/reference/ssm/get-parameter-history.html)
 
 > View history of all changes to parameter value
 
-`aws ssm get-parameter-history --name <parameter-name>`
+```
+aws ssm get-parameter-history --name <parameter-name>
+```
 
 
 ### Update
 
 #### [put-parameter --overwrite](https://docs.aws.amazon.com/cli/latest/reference/ssm/put-parameter.html#:~:text=Example%201%3A%20To%20change%20a%20parameter%20value)
 
-`aws ssm put-parameter --name <parameter-name> --value <parameter-name> --type String --overwrite`
+```
+aws ssm put-parameter --name <parameter-name> --value <parameter-name> --type String --overwrite
+```
 
 
 ### Delete
@@ -209,14 +249,18 @@
 
 > Delete a parameter from the system. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
 
-`aws ssm delete-parameter --name <parameter-name>`
+```
+aws ssm delete-parameter --name <parameter-name>
+```
 
 
 #### [delete-parameters](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ssm/delete-parameters.html)
 
 > Delete a list of parameters. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
 
-`aws ssm delete-parameters --names <parameter-name> <parameter-name> "<parameter-name>`
+```
+aws ssm delete-parameters --names <parameter-name> <parameter-name> "<parameter-name>
+```
 
 ***
 
