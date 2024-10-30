@@ -169,19 +169,90 @@ aws cognito-idp delete-user-attributes --access-token <token> --user-attribute-n
 
 ### Create
 
+- ### To create user in block-chain two steps are required:
+  
+  - #### Register user: usually done by CA Admin see details in [fabric-ca guide](https://hyperledger-fabric-ca.readthedocs.io/en/latest/deployguide/use_CA.html#register-an-identity) 
+```bash
+fabric-ca-client register -d \
+    # Using -d flag activates debugging-mode, which is useful if something goes wrong
+--id.name <user-name> \
+--id.secret <user-password> \
+--id.type client \
+    # Can have value from the following list [peer, orderer, admin, client]
+--id.attrs 'blossom.role=<Blossom AMB Role>' \ 
+    # Block-Chain Roles from list: ['Authorizing Official', 'Acquisition Officer', 'License Owner'] 
+    # E.g. 'blossom.role=Authorizing Official'
+-u <CA URL> \
+    # Look up the CA-URL value in AMB configuration
+--mspdir <admin-msp-dir>  \
+    # E.g. /home/ec2-user/b@-clients/admin-msp (Only Dir-Name, no file)
+--tls.certfiles <cert-file.pem>
+    # E.g. /home/ec2-user/managedblockchain-tls-chain.pem (Usually .pem file)
+```
 
+  - #### Enroll user: creates user certificate file for operating on the AMB
+  - #### Alternative to ENROLL can be [ADD](https://hyperledger-fabric-ca.readthedocs.io/en/latest/users-guide.html#adding-an-identity), which is especially useful when the user description exists in JSON format
+```bash
+fabric-ca-client register -d   \
+    # Using -d flag activates debugging-mode, which is useful if something goes wrong
+--id.name <user-name> \
+--id.secret <user-password> \
+--id.type client \
+    # Can have value from the following list [peer, orderer, admin, client]
+--id.attrs 'blossom.role=Authorizing Official' \
+    # Block-Chain Roles from list: ['Authorizing Official', 'Acquisition Officer', 'License Owner'] 
+    # E.g. 'blossom.role=Authorizing Official'
+-u <CA-URL> \
+    # Look up the CA-URL value in AMB configuration
+--mspdir <admin-msp-dir>  \
+    # E.g. /home/ec2-user/b@-clients/admin-msp (Only Dir-Name, no file)
+--tls.certfiles <cert-file.pem>
+    # E.g. /home/ec2-user/managedblockchain-tls-chain.pem (Usually .pem file)
+```
+
+  - ##### Optional: To view content of the pem-files use the following command. May need to be installed in some EC2 environments
+  
+```bash
+openssl x509 -in <full-path-to-pem-file.pem>  -noout -text
+```
 
 ### Read
-
-
+```bash 
+fabric-ca-client identity list \
+--tls.certfiles <cert-file.pem>
+    # E.g. /home/ec2-user/managedblockchain-tls-chain.pem (Usually .pem file)
+```
 
 ### Update
 
 
 
 ### Delete
+- #### Delete of the users at the moment is not possible - AWS did not provide guidance on turning deletion on
+- #### The [recommendation from fabric-ca](https://hyperledger-fabric-ca.readthedocs.io/en/latest/users-guide.html#removing-an-identity) describes on the parameters on starting the server, but how to do it in AWS not clear from the AWS documentation
+```
+fabric-ca-client identity remove <user-name>
+
+```
 
 
+- [Revoke](https://hyperledger-fabric-ca.readthedocs.io/en/latest/users-guide.html#revoking-a-certificate-or-identity) disables identity and revokes all certificates associated with the identity. The user later can be still re-enrolled (see above)
+
+```bash
+fabric-ca-client revoke -d \
+--revoke.name <user-name> \
+-r <reason> \
+# Optionally you can add reason from the following list: \
+# [unspecified, keycompromise, cacompromise, affiliationchanged, superseded,\
+#  cessationofoperation, certificatehold, removefromcrl, privilegewithdrawn, aacompromise]\
+-u https://<user-name>:<user-secret>@<CA-URL> \
+--id.type client \
+    # Can have value from the following list [peer, orderer, admin, client] \
+--mspdir <admin-msp-dir>  \
+    # E.g. /home/ec2-user/b@-clients/admin-msp (Only Dir-Name, no file) \
+--tls.certfiles <cert-file.pem> \
+    # E.g. /home/ec2-user/managedblockchain-tls-chain.pem (Usually .pem file) 
+```
 
 ***
 
