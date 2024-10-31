@@ -45,19 +45,19 @@
 			- Action timestamp 
 	
 7. ### IA-2 Identification and Authentication (organizational users)
-	- [IAC-2 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ia/ia-2/)
+	- [IA-2 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ia/ia-2/)
 
 8. ### RA-5 Vulnerability Monitoring and Scanning
-	- [AC-3 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/)
+	- [RA-5 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ra/ra-5/)
 
 9. ### SA-11 Developer Testing and Evaluation
-	- [AC-3 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/)
+	- [SA-11 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/sa/sa-11/)
 
 10. ### SC-2 Separation of System and User Functionality
-	- [AC-3 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/)
+	- [SC-2 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/sc/sc-2/)
 
 11. ### SC-5 Denial of Service
-	- [AC-3 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/)
+	- [SC-5 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/sc/sc-5/)
 
 12. ### SC-7 Boundary protection
-	- [AC-3 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-3/)
+	- [SC-7 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/sc/sc-7)
