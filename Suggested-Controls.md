@@ -8,6 +8,17 @@
 	- [AC-2 CFS Reference](https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/)
 	- [AC-2 CSRC Reference](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_1/home?element=AC-02)
 	- Proofs:
+		* users and their associated privileges
+		* identify system administrator and privileges
+		* identify system user and privilegesprivileges
+		* identify that the SSP has been updated
+		* list user groups and roles
+		* verify that users have valid system access authorizations
+		* verify that user system usage is documented
+		* no group or shared accounts
+		* AWS-generated, date-specific list of user accounts. Need to verify that when an account change request is received, user accounts are updated.
+
+
 		#### Statement-id=ac-2.a
 		EVIDENCE: Need access to system user accounts and ACLs.
 		* Need AWS-generated printout of user privileges.
