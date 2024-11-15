@@ -217,10 +217,17 @@ openssl x509 -in <full-path-to-pem-file.pem>  -noout -text
 ```
 
 ### Read
-```bash 
+#### List all users
+```bash
 fabric-ca-client identity list \
 --tls.certfiles <cert-file.pem>
-    # E.g. /home/ec2-user/managedblockchain-tls-chain.pem (Usually .pem file)
+    # E.g. /home/ec2-user/managedblockchain-tls-chain.pem (Usually .pem file, TLS certificate not admin certificate)
+```
+
+#### List specific user
+
+```bash
+fabric-ca-client identity list --tls.certfiles /home/ec2-user/managedblockchain-tls-chain.pem --id <username>
 ```
 
 ### Update
